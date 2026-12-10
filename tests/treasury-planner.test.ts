@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { planTreasury } from "../src/lib/treasury-planner";
+const bucket={name:"PT",percent:50,apy:0,days:30};
+test("cash and allocated capital conserve budget",()=>{const p=planTreasury(1000,100,3,[bucket])!;assert.equal(p.cash,500);assert.equal(p.allocated,500);assert.equal(p.runway,5);assert.equal(p.schedule[0].balance,900);assert.equal(p.schedule[1].inflow,0);});
+test("maturity boundary counted exactly once",()=>{const p=planTreasury(1000,0,3,[{...bucket,days:31}])!;assert.deepEqual(p.schedule.map(s=>s.inflow),[0,500,0]);assert.equal(p.runway,null);});
+test("shortfall precedes future maturity without phantom liquidity",()=>{const p=planTreasury(1000,300,3,[{...bucket,percent:80,days:90}])!;assert.equal(p.firstGap,1);assert.equal(p.schedule[0].balance,-100);assert.equal(p.schedule[2].balance,100);});
+test("out of horizon principal remains allocated",()=>{const p=planTreasury(1000,0,1,[{...bucket,days:365,apy:0.1}])!;assert.equal(p.lockedAtEnd,500);assert.ok(Math.abs(p.allocations[0].proceeds-550)<1e-8);});
+test("negative yields reduce proceeds",()=>{assert.equal(planTreasury(1000,0,12,[{...bucket,days:365,apy:-0.5}])!.allocations[0].proceeds,250);});
+test("invalid plans fail closed",()=>{assert.equal(planTreasury(1000,0,12,[{...bucket,percent:101}]),null);assert.equal(planTreasury(NaN,0,12,[bucket]),null);assert.equal(planTreasury(1000,-1,12,[bucket]),null);assert.equal(planTreasury(1000,0,1.5,[bucket]),null);assert.equal(planTreasury(1000,0,12,[{...bucket,apy:-1}]),null);});

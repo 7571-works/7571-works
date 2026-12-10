@@ -1,0 +1,12 @@
+name: Production health
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check production dependencies
+        run: curl --fail --retry 2 --retry-delay 15 --max-time 50 https://pendra-inky.vercel.app/api/health
