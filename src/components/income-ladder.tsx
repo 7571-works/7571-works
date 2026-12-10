@@ -24,7 +24,7 @@ const initial: Draft = {
   mode: "equal",
   weights: {},
 };
-const key = "pendra-income-ladder-v1";
+const key = "works-7571-income-ladder-v1";
 export function IncomeLadder() {
   const q = useMarkets();
   const [draft, setDraft] = useState<Draft>(initial);

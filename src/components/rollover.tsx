@@ -77,7 +77,7 @@ function RolloverFlow({
   const [error, setError] = useState("");
   const alive = useRef(true),
     lock = useRef(false);
-  const storageKey = wallet ? "pendra-rollover-v1:" + wallet : null;
+  const storageKey = wallet ? "works-7571-rollover-v1:" + wallet : null;
   useEffect(() => {
     alive.current = true;
     try {
@@ -631,7 +631,7 @@ function RolloverAction({
   onBusy: (value: boolean) => void;
 }) {
   const { publicKey, signTransaction } = useWallet();
-  const [slippage] = useLocal("pendra-slippage", 50);
+  const [slippage] = useLocal("works-7571-slippage", 50);
   const [order, setOrder] = useState<Order | null>(null);
   const [busy, setBusy] = useState(false),
     [status, setStatus] = useState("");

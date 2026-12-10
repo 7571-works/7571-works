@@ -21,7 +21,7 @@ export function LiquidityLens({ initialVault }: { initialVault?: string }) {
   const rows = all.filter(m => (unit === "all" || m.quoteAsset.mint === unit) && (!active || daysRemaining(m.maturityDateUnixTs) > 0) && (m.tokenName + " " + m.platformName + " " + m.vaultAddress).toLowerCase().includes(search.toLowerCase()))
     .sort((a,b) => sort === "maturity" ? a.maturityDateUnixTs - b.maturityDateUnixTs : sort === "name" ? a.tokenName.localeCompare(b.tokenName) : a.quoteAsset.mint.localeCompare(b.quoteAsset.mint) || (b.clmmValueQuote ?? -1) - (a.clmmValueQuote ?? -1));
   return <div className="lab-page stress-page">
-    <header className="radar-hero"><div><span className="radar-eyebrow"><Search size={16} /> 7579 Works / MARKET LIQUIDITY</span><h1>Liquidity Observatory</h1><p>Inspect the liquidity layer. Compare route depth and size each operation with current pool data.</p></div><button disabled={q.isFetching} onClick={() => q.refetch()}>{q.isFetching ? "Refreshing…" : "Refresh liquidity"}</button></header>
+    <header className="radar-hero"><div><span className="radar-eyebrow"><Search size={16} /> 7571 Works / MARKET LIQUIDITY</span><h1>Liquidity Observatory</h1><p>Inspect the liquidity layer. Compare route depth and size each operation with current pool data.</p></div><button disabled={q.isFetching} onClick={() => q.refetch()}>{q.isFetching ? "Refreshing…" : "Refresh liquidity"}</button></header>
     <p className="radar-note">Indexed CLMM value estimates Principal and SY pool balances at current rates. It excludes orderbook and legacy liquidity and is not executable depth, available exit capacity, or a slippage estimate.</p>
     <Panel title="Inspect route liquidity">
       <div className="two-col">

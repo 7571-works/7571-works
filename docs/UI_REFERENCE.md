@@ -1,10 +1,10 @@
 # Market interface reference
 
-The market discovery interface was measured against the live Pendle market card view on 29 October 2026. The implementation uses PENDRA branding, Solana protocol filters, and live Exponent markets; it does not present Pendle markets or promotion claims as PENDRA data.
+The market discovery interface was measured against the live Pendle market card view on 29 October 2026. The implementation uses 7571 Works branding, Solana protocol filters, and live Exponent markets; it does not present Pendle markets or promotion claims as 7571 Works data.
 
 ## Measured layout
 
-| Viewport | Reference | PENDRA |
+| Viewport | Reference | 7571 Works |
 | --- | --- | --- |
 | Desktop, 1280px | 56px header; 80px outer margin; 32px grid gap | Same |
 | Desktop first card | x=80, y=555.70, width=349.325, height=425.275 | Same |

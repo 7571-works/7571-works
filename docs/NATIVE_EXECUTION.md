@@ -6,7 +6,7 @@ The production configuration now includes a generated server-only ORDER_SIGNING_
 
 Jupiter uses V2 order, unsigned simulation, wallet signature, V2 execute and mainnet RPC confirmation. Exponent uses SDK 0.9.32 CLMM wrappers, onchain market/vault/mint checks, safe numeric bounds, lookup tables, compute/heap budgets, unsigned simulation, wallet signature and RPC relay. Authorization binds provider, exact message hash, wallet and expiry. The relay verifies the Ed25519 wallet signature, not merely the presence of signature bytes.
 
-Exponent generic wrapper budgets and limits are quote-value denominated. PENDRA derives the actual underlying settlement token from onchain flavor state, converts displayed token estimates into wrapper quote-value bounds, and exposes those bounds and the exchange-rate caveat in the form. Simulated input/output token deltas and deposited YT deltas are independently checked. YT buys deposit into the yield position; sells use deposited YT. Small dust trades may fail slippage checks because of integer rounding and are not forced through.
+Exponent generic wrapper budgets and limits are quote-value denominated. 7571 Works derives the actual underlying settlement token from onchain flavor state, converts displayed token estimates into wrapper quote-value bounds, and exposes those bounds and the exchange-rate caveat in the form. Simulated input/output token deltas and deposited YT deltas are independently checked. YT buys deposit into the yield position; sells use deposited YT. Small dust trades may fail slippage checks because of integer rounding and are not forced through.
 
 ## Live unsigned evidence
 

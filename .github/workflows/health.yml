@@ -9,4 +9,4 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check production dependencies
-        run: curl --fail --retry 2 --retry-delay 15 --max-time 50 https://pendra-inky.vercel.app/api/health
+        run: curl --fail --retry 2 --retry-delay 15 --max-time 50 https://7579works.xyz/api/health

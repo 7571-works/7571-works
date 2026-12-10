@@ -278,7 +278,7 @@ export function PortfolioPage({
                                   {m ? (
                                     <><Link href={"/trade/" + m.vaultAddress}>View market ↗</Link>{[m.ptMint, m.ytMint].includes(t.mint) && <Link className="button" href={"/stress?market=" + m.vaultAddress + "&kind=" + (t.mint === m.ptMint ? "PT" : "YT") + "&amount=" + fromRaw(t.amount, t.decimals)}>Stress test ↗</Link>}</>
                                   ) : (
-                                    <Link href="/trade">Swap in 7579 Works</Link>
+                                    <Link href="/trade">Swap in 7571 Works</Link>
                                   )}
                                 </td>
                               </tr>

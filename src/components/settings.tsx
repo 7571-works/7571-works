@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocal, fetchJson } from "@/hooks/data";
 import { Title, Panel } from "./ui";
 export function SettingsPage() {
-  const [slippage, setSlippage] = useLocal("pendra-slippage", 50);
+  const [slippage, setSlippage] = useLocal("works-7571-slippage", 50);
   const q = useQuery({
     queryKey: ["network"],
     queryFn: () =>
@@ -77,7 +77,7 @@ export function SettingsPage() {
         <button
           onClick={() => {
             setSlippage(50);
-            localStorage.removeItem("pendra-watchlist");
+            localStorage.removeItem("works-7571-watchlist");
           }}
         >
           Reset preferences & clear watchlist

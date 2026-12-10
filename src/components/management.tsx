@@ -89,7 +89,7 @@ export function ManagementPanel({
   const { publicKey, signTransaction } = useWallet();
   const wallet = publicKey?.toBase58();
   const query = useQueryClient();
-  const [slippage] = useLocal("pendra-slippage", 50);
+  const [slippage] = useLocal("works-7571-slippage", 50);
   const [operation, setOperation] = useState<Operation>(
     initialOperation ?? (market.maturityDateUnixTs == null ? "redeem" : "split"),
   );

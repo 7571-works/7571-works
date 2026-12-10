@@ -29,7 +29,7 @@ export function TreasuryPlanner() {
     const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const a=document.createElement("a");a.href=url;a.download="modular-treasury-plan.csv";a.click();URL.revokeObjectURL(url);
   }
   return <div className="lab-page stress-page">
-    <header className="radar-hero"><div><span className="radar-eyebrow"><Wallet size={16}/> 7579 Works / CAPITAL PLANNING</span><h1>Capital Studio</h1><p>Compose a capital policy. Set allocation boundaries, keep reserves available and map each settlement window.</p></div></header>
+    <header className="radar-hero"><div><span className="radar-eyebrow"><Wallet size={16}/> 7571 Works / CAPITAL PLANNING</span><h1>Capital Studio</h1><p>Compose a capital policy. Set allocation boundaries, keep reserves available and map each settlement window.</p></div></header>
     <Panel title="Capital parameters"><div className="two-col">
       <label>Planning asset<select aria-label="Planning asset" value={unit} onChange={e=>{setUnit(e.target.value);setBuckets(defaults);}}><option>USDC</option><option>SOL</option></select></label>
       <label>Total treasury budget<input aria-label="Total treasury budget" type="number" value={budget} onChange={e=>setBudget(e.target.value)}/></label>

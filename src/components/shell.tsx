@@ -111,8 +111,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <Link
           className="brand"
           href="/"
-          aria-label="7579 Works home"
-          title="7579 Works"
+          aria-label="7571 Works home"
+          title="7571 Works"
         >
           <Mark />
         </Link>
@@ -170,11 +170,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
           href="https://x.com/7579works"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="7579 Works on X (opens in a new tab)"
+          aria-label="7571 Works on X (opens in a new tab)"
         >
           X
         </a>
-        <span>7579 Works</span>
+        <span>7571 Works</span>
       </footer>
     </>
   );

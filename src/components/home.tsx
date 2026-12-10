@@ -151,7 +151,7 @@ export function Home() {
         <div className="market-disclosure">
           Data retrieved{" "}
           {q.data ? new Date(q.data.fetchedAt).toLocaleTimeString() : "—"}. Principal /
-          Yield Rights trades are reviewed and submitted inside 7579 Works.{" "}
+          Yield Rights trades are reviewed and submitted inside 7571 Works.{" "}
           <Link href="/docs">Integration details ↗</Link>
         </div>
       </section>
@@ -262,8 +262,8 @@ export function Home() {
         <div>
           {[
             [
-              "How does Biconomy relate to 7579 Works?",
-              "Biconomy Nexus is an ERC-7579 smart account architecture explored in our docs. Current 7579 Works transactions use Solana; no Nexus account is deployed by this interface.",
+              "How does Biconomy relate to 7571 Works?",
+              "Biconomy Nexus is an ERC-7579 smart account architecture explored in our docs. Current 7571 Works transactions use Solana; no Nexus account is deployed by this interface.",
             ],
             [
               "Do I need to create an account?",
@@ -271,7 +271,7 @@ export function Home() {
             ],
             [
               "Where do trades execute?",
-              "Review quotes, manage liquidity, redeem and request claims inside 7579 Works. Approve transactions in your connected wallet; execution settles on Solana.",
+              "Review quotes, manage liquidity, redeem and request claims inside 7571 Works. Approve transactions in your connected wallet; execution settles on Solana.",
             ],
             [
               "Is fixed yield guaranteed?",
@@ -293,7 +293,7 @@ export function Home() {
         <div className="footer-top">
           <Link className="brand" href="/">
             <Mark />
-            7579 Works
+            7571 Works
           </Link>
           <p>Trade the Next Market Move.</p>
           <div>
@@ -304,11 +304,11 @@ export function Home() {
           </div>
         </div>
         <p>
-          7579 Works is an independent market workspace. Ecosystem names identify
+          7571 Works is an independent market workspace. Ecosystem names identify
           external services, not partnerships.
         </p>
         <div className="footer-wordmark" aria-hidden="true">
-          7579 Works
+          7571 Works
         </div>
       </footer>
     </>

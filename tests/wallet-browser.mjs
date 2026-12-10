@@ -22,7 +22,7 @@ try {
       let accounts = [];
       const wallet = {
         version: "1.0.0",
-        name: "PENDRA Test Wallet",
+        name: "7571 Works Test Wallet",
         icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=",
         chains: ["solana:mainnet"],
         get accounts() {
@@ -76,7 +76,7 @@ try {
     (process.env.TEST_URL || "http://localhost:3000") + "/portfolio",
   );
   await page.getByRole("button", { name: "Select Wallet" }).first().click();
-  await page.getByRole("button", { name: "PENDRA Test Wallet" }).click();
+  await page.getByRole("button", { name: "7571 Works Test Wallet" }).click();
   await page.getByText("Native SOL", { exact: true }).count();
   await page
     .getByText("Available SOL", { exact: true })

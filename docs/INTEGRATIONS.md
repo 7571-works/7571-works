@@ -14,13 +14,13 @@ Native PT/YT CLMM buy/sell and position management use pinned official SDK 0.9.3
 
 Uses only `https://api.jup.ag/swap/v2/order` and `/execute`. Keyless access is enabled; `JUPITER_API_KEY` is optional for higher limits. Enables SOL, native USDC and underlying assets discovered from validated Exponent markets, with executable token decimals checked onchain. Supports classic SPL settlement; Token-2022 is not enabled. Uses canonical mints with canonical mints and exact bigint input arithmetic. Server checks mainnet genesis, requested route/amount/slippage, required signer, simulation, and seals the transaction message plus request ID and expiry using a dedicated server-only `ORDER_SIGNING_SECRET` HMAC. Execute rejects changed or expired messages. The browser uses the connected wallet, prevents duplicate clicks, and confirms the resulting signature through RPC before reporting success. Identical signed transaction retransmission is idempotent on Solana.
 
-Keyless executable order construction and unsigned mainnet simulation passed for SOL→USDC. No funded signed execution is claimed. RFQ simulation may fail when maker completion is required; these routes fail closed. Provider routes are not independently audited by PENDRA; wallet review is mandatory.
+Keyless executable order construction and unsigned mainnet simulation passed for SOL→USDC. No funded signed execution is claimed. RFQ simulation may fail when maker completion is required; these routes fail closed. Provider routes are not independently audited by 7571 Works; wallet review is mandatory.
 
 ## Solana and others
 
 Wallet Adapter discovers Wallet Standard wallets; no private key is requested or stored. Native SOL, SPL and Token-2022 balance requests run independently and failures are not replaced with zero. Public RPC can be rate limited and unsuitable for production traffic. A dedicated mainnet RPC is recommended.
 
-RateX and Kamino are external execution only. No integrated leverage, margin health, collateral verification or looping. Jito/Marinade/other assets appear only when actual Exponent markets list them. Orca, Raydium and Meteora are not directly integrated; Jupiter chooses available routing, and PENDRA makes no claim that a particular venue is used.
+RateX and Kamino are external execution only. No integrated leverage, margin health, collateral verification or looping. Jito/Marinade/other assets appear only when actual Exponent markets list them. Orca, Raydium and Meteora are not directly integrated; Jupiter chooses available routing, and 7571 Works makes no claim that a particular venue is used.
 
 ## Reference reuse
 

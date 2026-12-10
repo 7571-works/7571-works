@@ -10,7 +10,7 @@ Official logo assets are vendored from the ERC-7579 documentation site's support
 - WalletConnect: https://erc7579.com/walletconnect.jpg
 - Etherspot: https://erc7579.com/etherspot.jpg
 
-Marks belong to their respective owners. UI references link to PENDRA's explanatory documentation, not a claim of endorsement or an active integration.
+Marks belong to their respective owners. UI references link to 7571 Works's explanatory documentation, not a claim of endorsement or an active integration.
 
 Technical references: https://eips.ethereum.org/EIPS/eip-7579 and https://erc7579.com/accounts.
 

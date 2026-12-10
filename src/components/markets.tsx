@@ -30,7 +30,7 @@ export function MarketTable({
   markets: Market[];
   compact?: boolean;
 }) {
-  const [stars, setStars] = useLocal<string[]>("pendra-watchlist", []);
+  const [stars, setStars] = useLocal<string[]>("works-7571-watchlist", []);
   return (
     <MarketTableView
       markets={markets}

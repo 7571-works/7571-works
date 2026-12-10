@@ -2,8 +2,8 @@ import Link from "next/link";
 import { EcosystemStrip } from "./ecosystem";
 const topics = [
   [
-    "What is 7579 Works?",
-    "7579 Works is a modular market workspace inspired by ERC-7579 and Biconomy Nexus, with tools for discovering markets, composing allocations and reviewing execution. Current wallet and trading flows settle on Solana. It connects to existing infrastructure and does not deploy a tokenization program, custody assets, or manage a treasury.",
+    "What is 7571 Works?",
+    "7571 Works is a modular market workspace inspired by ERC-7579 and Biconomy Nexus, with tools for discovering markets, composing allocations and reviewing execution. Current wallet and trading flows settle on Solana. It connects to existing infrastructure and does not deploy a tokenization program, custody assets, or manage a treasury.",
   ],
   [
     "Composable market primitives",
@@ -19,11 +19,11 @@ const topics = [
   ],
   [
     "Authorize a Principal or Yield Rights operation",
-    "Choose a market, select Principal or Yield Rights and buy or sell, then preview the CLMM quote. 7579 Works resolves the actual settlement token from onchain vault state. Connect a wallet, get an executable quote, review the minimum output and approve. Yield Rights buys deposit into your yield position; Yield Rights sells withdraw from it. Simulation must pass before signing. Orderbook-only, matured, Token-2022 settlement and unsupported conversions are unavailable.",
+    "Choose a market, select Principal or Yield Rights and buy or sell, then preview the CLMM quote. 7571 Works resolves the actual settlement token from onchain vault state. Connect a wallet, get an executable quote, review the minimum output and approve. Yield Rights buys deposit into your yield position; Yield Rights sells withdraw from it. Simulation must pass before signing. Orderbook-only, matured, Token-2022 settlement and unsupported conversions are unavailable.",
   ],
   [
     "Liquidity operations",
-    "CLMM positions cover a rate range rather than a traditional order book. Trading changes the Principal/SY inventory and fees depend on volume and time in range. LP balances are liquidity units, not dollars. 7579 Works constructs deposits and percentage withdrawals; withdrawals can return underlying assets or Principal and SY. Before maturity, underlying withdrawal protects the Principal conversion leg; total payout varies with the LP mix and exchange rate. After maturity, isolated temporary token accounts must redeem completely and close in the same transaction, protecting existing wallet balances. LP fee collection releases 1 raw LP unit and includes its principal. Farm reward refresh releases 1 raw LP unit; empty positions can claim staged rewards. Claims must pass an onchain simulation; if a claim fails, no transaction is submitted. Review the simulation before signing.",
+    "CLMM positions cover a rate range rather than a traditional order book. Trading changes the Principal/SY inventory and fees depend on volume and time in range. LP balances are liquidity units, not dollars. 7571 Works constructs deposits and percentage withdrawals; withdrawals can return underlying assets or Principal and SY. Before maturity, underlying withdrawal protects the Principal conversion leg; total payout varies with the LP mix and exchange rate. After maturity, isolated temporary token accounts must redeem completely and close in the same transaction, protecting existing wallet balances. LP fee collection releases 1 raw LP unit and includes its principal. Farm reward refresh releases 1 raw LP unit; empty positions can claim staged rewards. Claims must pass an onchain simulation; if a claim fails, no transaction is submitted. Review the simulation before signing.",
   ],
   [
     "Settlement, redemption & claims",
@@ -31,11 +31,11 @@ const topics = [
   ],
   [
     "Asset routing through Jupiter",
-    "The SOL, USDC and discovered market-asset swap form requests a Jupiter Swap API V2 order, checks mainnet, simulates the unsigned transaction and asks your wallet to sign. The signed transaction is sent to Jupiter execute. 7579 Works reports confirmation only after RPC confirms the signature without an error. A pending result must be checked before trying again.",
+    "The SOL, USDC and discovered market-asset swap form requests a Jupiter Swap API V2 order, checks mainnet, simulates the unsigned transaction and asks your wallet to sign. The signed transaction is sent to Jupiter execute. 7571 Works reports confirmation only after RPC confirms the signature without an error. A pending result must be checked before trying again.",
   ],
   [
     "Data sources & model conventions",
-    "Rates and market prices come from Exponent’s public indexed API. Retrieval times indicate when 7579 Works obtained the response, not when every underlying field was indexed. Market size is displayed in the market’s quote asset. Liquidity/depth and volume are withheld where units or intervals are uncertain. Calculators use ACT/365 effective compounding and explicit assumptions.",
+    "Rates and market prices come from Exponent’s public indexed API. Retrieval times indicate when 7571 Works obtained the response, not when every underlying field was indexed. Market size is displayed in the market’s quote asset. Liquidity/depth and volume are withheld where units or intervals are uncertain. Calculators use ACT/365 effective compounding and explicit assumptions.",
   ],
   [
     "Account visibility",
@@ -47,7 +47,7 @@ const topics = [
   ],
   [
     "Open source and licenses",
-    "7579 Works is independently implemented. No FENT source, restricted Exponent core code or strategy-recipe code is copied. Native execution uses the pinned official Exponent SDK. The SDK-linked application source is published under AGPL-3.0. View the repository for the complete source and integration notes.",
+    "7571 Works is independently implemented. No FENT source, restricted Exponent core code or strategy-recipe code is copied. Native execution uses the pinned official Exponent SDK. The SDK-linked application source is published under AGPL-3.0. View the repository for the complete source and integration notes.",
   ],
 ];
 export function Docs({ kind = "docs" }: { kind?: string }) {
@@ -56,7 +56,7 @@ export function Docs({ kind = "docs" }: { kind?: string }) {
       <article className="prose">
         <h1>Your data & privacy</h1>
         <p>
-          7579 Works requires no account. Preferences and watchlists are stored in
+          7571 Works requires no account. Preferences and watchlists are stored in
           your browser. Connecting a wallet exposes its public address to the
           application; balances and activity are requested from Solana RPC and
           Exponent. Swap requests send the public wallet address and trade
@@ -65,7 +65,7 @@ export function Docs({ kind = "docs" }: { kind?: string }) {
         </p>
         <p>
           Hosting, RPC and protocol providers may process IP addresses and
-          request metadata under their own policies. 7579 Works does not request
+          request metadata under their own policies. 7571 Works does not request
           seed phrases, private keys or custodial access. There is no
           application analytics or advertising tracker configured. Operational
           error logs omit request bodies and wallet query strings. Disconnect
@@ -80,7 +80,7 @@ export function Docs({ kind = "docs" }: { kind?: string }) {
       <article className="prose">
         <h1>Workspace terms</h1>
         <p>
-          7579 Works provides informational tools and interfaces to independent
+          7571 Works provides informational tools and interfaces to independent
           third-party protocols. It does not provide investment advice,
           guarantee returns or warrant third-party data accuracy. You retain
           custody and authorize every wallet transaction.
@@ -106,7 +106,7 @@ export function Docs({ kind = "docs" }: { kind?: string }) {
         {[
           [
             "Smart contracts",
-            "Exploits, faulty accounting, upgrades and compromised authorities can cause loss. 7579 Works does not add an audit guarantee to an underlying protocol.",
+            "Exploits, faulty accounting, upgrades and compromised authorities can cause loss. 7571 Works does not add an audit guarantee to an underlying protocol.",
           ],
           [
             "Underlying assets",
@@ -138,7 +138,7 @@ export function Docs({ kind = "docs" }: { kind?: string }) {
     );
   return (
     <article className="prose">
-      <p className="eyebrow">7579 Works KNOWLEDGE BASE</p>
+      <p className="eyebrow">7571 Works KNOWLEDGE BASE</p>
       <h1>The architecture of intentional execution.</h1>
       <p>A field guide to ERC-7579, Biconomy Nexus and the market operations available in this workspace.</p>
       <EcosystemStrip />
@@ -151,7 +151,7 @@ export function Docs({ kind = "docs" }: { kind?: string }) {
           <div><strong>03 / Fallback handlers</strong><p>Extend the account with additional interfaces and call handling.</p></div>
           <div><strong>04 / Hooks</strong><p>Run checks or logic around account execution.</p></div>
         </div>
-        <p>Rhinestone, ZeroDev, Biconomy and other contributors develop accounts and tooling around this shared interface. Ecosystem logos identify reference technologies, not 7579 Works integrations or partnerships.</p>
+        <p>Rhinestone, ZeroDev, Biconomy and other contributors develop accounts and tooling around this shared interface. Ecosystem logos identify reference technologies, not 7571 Works integrations or partnerships.</p>
       </section>
       <section id="biconomy" className="modular-docs">
         <h2><img src="/ecosystem/biconomy.jpeg" alt="Biconomy official logo" /> Biconomy / Nexus</h2>

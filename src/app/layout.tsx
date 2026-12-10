@@ -15,13 +15,13 @@ export const metadata: Metadata = {
         ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
         : "http://localhost:3000"),
   ),
-  applicationName: "7579 Works",
-  title: { default: "7579 Works | ERC-7579 & Biconomy", template: "%s | 7579 Works" },
+  applicationName: "7571 Works",
+  title: { default: "7571 Works | ERC-7579 & Biconomy", template: "%s | 7571 Works" },
   description:
-    "7579 Works is an execution workspace inspired by ERC-7579 modular accounts and Biconomy Nexus. Discover markets, compose allocations and approve each onchain action.",
+    "7571 Works is an execution workspace inspired by ERC-7579 modular accounts and Biconomy Nexus. Discover markets, compose allocations and approve each onchain action.",
   openGraph: {
-    title: "7579 Works | ERC-7579 & Biconomy",
-    siteName: "7579 Works",
+    title: "7571 Works | ERC-7579 & Biconomy",
+    siteName: "7571 Works",
     locale: "en_US",
     description:
       "Modular thinking. Deliberate execution. Explore ERC-7579, Biconomy Nexus and wallet-controlled market workflows.",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "7579 Works | ERC-7579 & Biconomy",
+    title: "7571 Works | ERC-7579 & Biconomy",
     description:
       "Modular thinking. Deliberate execution. Explore ERC-7579, Biconomy Nexus and wallet-controlled market workflows.",
   },

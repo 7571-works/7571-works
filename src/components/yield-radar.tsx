@@ -13,7 +13,7 @@ import { State, RiskNote } from "./ui";
 type Check = { plan?: ZapPlan; error?: string; busy?: boolean };
 export function YieldRadar() {
   const query = useMarkets();
-  const [saved, setSaved] = useLocal<string[]>("pendra-watchlist", []);
+  const [saved, setSaved] = useLocal<string[]>("works-7571-watchlist", []);
   const [search, setSearch] = useState("");
   const [denomination, setDenomination] = useState("");
   const [maxDays, setMaxDays] = useState(36500);
@@ -89,7 +89,7 @@ export function YieldRadar() {
       <header className="radar-hero">
         <div>
           <span className="radar-eyebrow">
-            <Radar size={16} /> 7579 Works / DISCOVERY
+            <Radar size={16} /> 7571 Works / DISCOVERY
           </span>
           <h1>Route Discovery</h1>
           <p>

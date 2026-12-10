@@ -12,7 +12,7 @@ import { SwapPanel } from "./swap";
 import { State, OnchainReference } from "./ui";
 import { TokenIcon } from "./markets";
 
-const STORAGE = "pendra-apy-triggers-v1";
+const STORAGE = "works-7571-apy-triggers-v1";
 export function ApyTriggers({ initialVault }: { initialVault?: string }) {
   const query = useMarkets();
   const [orders, setOrders] = useState<SavedTrigger[]>([]);
@@ -125,7 +125,7 @@ export function ApyTriggers({ initialVault }: { initialVault?: string }) {
       <header className="radar-hero">
         <div>
           <span className="radar-eyebrow">
-            <Crosshair size={16} /> 7579 Works / CONDITIONAL TRADING
+            <Crosshair size={16} /> 7571 Works / CONDITIONAL TRADING
           </span>
           <h1>Execution Rules</h1>
           <p>

@@ -19,7 +19,7 @@ export function YieldLab({ initialVault }: { initialVault?: string }) {
     <div className="lab-page">
       <section className="lab-hero">
         <span className="zap-eyebrow">
-          <FlaskConical size={17} /> 7579 Works STRATEGY LAB
+          <FlaskConical size={17} /> 7571 Works STRATEGY LAB
         </span>
         <h1>
           Compose the scenario.

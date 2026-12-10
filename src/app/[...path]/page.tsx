@@ -34,7 +34,7 @@ export async function generateMetadata({
   params: Promise<{ path: string[] }>;
 }): Promise<Metadata> {
   const { path } = await params;
-  return { title: pageTitles[path[0]] || "7579 Works" };
+  return { title: pageTitles[path[0]] || "7571 Works" };
 }
 export default async function Page({
   params,

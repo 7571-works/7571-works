@@ -74,7 +74,7 @@ function ZapFlow({
       ? initialAmount
       : "",
   );
-  const [slippage] = useLocal("pendra-slippage", 50);
+  const [slippage] = useLocal("works-7571-slippage", 50);
   const [plan, setPlan] = useState<ZapPlan | null>(null);
   const [started, setStarted] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -89,7 +89,7 @@ function ZapFlow({
   const market = markets.data?.markets.find(
     (m) => m.vaultAddress === (plan?.vault || selected?.vaultAddress),
   );
-  const storageKey = wallet ? "pendra-zap-v1:" + wallet : null;
+  const storageKey = wallet ? "works-7571-zap-v1:" + wallet : null;
   useEffect(() => {
     alive.current = true;
     // A submitted leg survives reloads. Never silently restart a completed swap.

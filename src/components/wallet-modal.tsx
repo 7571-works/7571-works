@@ -33,30 +33,30 @@ export function ModularWalletModalProvider({ children }: { children: ReactNode }
       {children}
       <Dialog.Root open={visible} onOpenChange={changeVisible}>
         <Dialog.Portal>
-          <Dialog.Overlay className="pendra-wallet-overlay" />
+          <Dialog.Overlay className="works-7571-wallet-overlay" />
           <Dialog.Content
-            className="pendra-wallet-dialog"
+            className="works-7571-wallet-dialog"
             onCloseAutoFocus={(event) => {
               event.preventDefault();
               opener.current?.focus();
             }}
           >
-            <Dialog.Close className="pendra-wallet-close" aria-label="Close wallet selection">
+            <Dialog.Close className="works-7571-wallet-close" aria-label="Close wallet selection">
               <X size={18} />
             </Dialog.Close>
-            <span className="pendra-wallet-eyebrow">SOLANA WALLETS</span>
+            <span className="works-7571-wallet-eyebrow">SOLANA WALLETS</span>
             <Dialog.Title>Connect your execution wallet</Dialog.Title>
             <Dialog.Description>
               Select a Solana wallet for market operations. Each transaction requires your approval.
             </Dialog.Description>
-            {error && <p role="alert" className="pendra-wallet-error">{error}</p>}
-            <div className="pendra-wallet-list">
+            {error && <p role="alert" className="works-7571-wallet-error">{error}</p>}
+            <div className="works-7571-wallet-list">
               {available.length > 0 && <h3>Detected wallets</h3>}
               {available.map(({ adapter, readyState }) => (
                 <button
                   key={adapter.name}
                   type="button"
-                  className="pendra-wallet-row"
+                  className="works-7571-wallet-row"
                   disabled={connecting}
                   onClick={async () => {
                     setError("");
@@ -83,7 +83,7 @@ export function ModularWalletModalProvider({ children }: { children: ReactNode }
               {missing.map((entry) => (
                 <a
                   key={entry.name}
-                  className="pendra-wallet-row"
+                  className="works-7571-wallet-row"
                   href={entry.url}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -94,7 +94,7 @@ export function ModularWalletModalProvider({ children }: { children: ReactNode }
                 </a>
               ))}
             </div>
-            <p className="pendra-wallet-note">
+            <p className="works-7571-wallet-note">
               Backpack and other Wallet Standard wallets appear automatically when detected.
               On mobile, open this app inside your wallet’s browser.
             </p>

@@ -89,17 +89,17 @@ export function useLocal<T>(key: string, initial: T) {
       if (stored) {
         const parsed = JSON.parse(stored);
         if (
-          key === "pendra-watchlist" &&
+          key === "works-7571-watchlist" &&
           Array.isArray(parsed) &&
           parsed.every((x) => typeof x === "string")
         )
           setValue(parsed as T);
         else if (
-          key === "pendra-slippage" &&
+          key === "works-7571-slippage" &&
           [10, 50, 100, 300].includes(parsed)
         )
           setValue(parsed as T);
-        else if (key === "pendra-theme" && ["dark", "light"].includes(parsed))
+        else if (key === "works-7571-theme" && ["dark", "light"].includes(parsed))
           setValue(parsed as T);
       }
     } catch {}

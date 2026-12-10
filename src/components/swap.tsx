@@ -82,7 +82,7 @@ export function SwapPanel({
   });
   const swapTokens = tokenQuery.data?.tokens || TOKENS;
   const [amount, setAmount] = useState(initialAmount);
-  const [slippage] = useLocal("pendra-slippage", 50);
+  const [slippage] = useLocal("works-7571-slippage", 50);
   const [order, setOrder] = useState<Order | null>(null);
   const [preview, setPreview] = useState<
     | (QuoteExtra & {
