@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Execution Lens | 7579 Works</title><style>*{box-sizing:border-box}body{margin:0;background:#0b1016;color:#eef5fa;font:16px/1.5 system-ui}main{max-width:860px;margin:auto;padding:40px 20px}a,small{color:#90e3ec}h1{font-size:clamp(38px,7vw,68px);letter-spacing:-.06em;margin:24px 0 0}textarea,pre{width:100%;background:#131c26;color:#e7f4fc;border:1px solid #344250;border-radius:10px;padding:15px;overflow-wrap:anywhere;white-space:pre-wrap}textarea{min-height:145px}button{background:#9aebee;color:#10252a;border:0;border-radius:7px;padding:10px 16px;margin:8px 6px 8px 0;cursor:pointer}button+button{background:#243340;color:white}label{display:block;font-weight:600;margin-top:24px}</style><main><a href="/">← 7579 Works</a><h1>Execution Lens</h1><p>Unpack a standard ERC-7579 single or batch execution locally. Inspect each call before signing.</p><label for="data">Execute calldata</label><textarea id="data" maxlength="262146" spellcheck="false" placeholder="0xe9ae5c53…"></textarea><div><button id="inspect">Decode calls</button><button id="example">Try example batch</button></div><pre id="out" aria-live="polite">Waiting for calldata.</pre><small>Values are raw integers. Selectors describe the encoded request. Contract behavior and transaction outcomes require separate verification.</small></main><script>
+"use client";
+import { useState } from "react";
+
 const word=n=>BigInt(n).toString(16).padStart(64,'0');
 function decode(input){
  const raw=input.trim().toLowerCase();
@@ -19,9 +21,32 @@ function decode(input){
  else{if(num(payload,0)!==32)throw Error('Invalid array offset.');const count=num(payload,64);if(count>256)throw Error('Maximum 256 calls per batch.');
  let next=count*64;for(let i=0;i<count;i++){const offset=num(payload,128+i*64)*2;if(offset!==next)throw Error('Invalid batch tuple offset.');const p=128+offset,addr=take(payload,p,64);if(!addr.startsWith('0'.repeat(24))||num(payload,p+128)!==96)throw Error('Invalid call tuple.');const len=num(payload,p+192);add(addr.slice(24),take(payload,p+64,64),take(payload,p+256,len*2));next+=256+Math.ceil(len/32)*64;}if(payload.length!==128+next)throw Error('Invalid batch length.');}
  return (kind==='00'?'Single':'Batch')+' · '+calls.length+' call(s) · '+(behavior==='00'?'Revert on failure':'Try execution')+'\n\n'+calls.join('\n\n');}
-const field=document.querySelector('#data'),out=document.querySelector('#out');
-function run(){try{out.textContent=decode(field.value)}catch(e){out.textContent=e.message}}
-document.querySelector('#inspect').onclick=run;
-field.oninput=()=>{out.textContent='Ready to decode.'};
-document.querySelector('#example').onclick=()=>{const approval='095ea7b3'+word(34)+word(1000),first=word(17)+word(0)+word(96)+word(68)+approval.padEnd(192,'0'),second=word(51)+word(100)+word(96)+word(0),batch=word(32)+word(2)+word(64)+word(64+first.length/2)+first+second;field.value='0xe9ae5c53'+'01'.padEnd(64,'0')+word(64)+word(batch.length/2)+batch;run()};
-</script></html>
+
+function exampleBatch(){const approval='095ea7b3'+word(34)+word(1000),first=word(17)+word(0)+word(96)+word(68)+approval.padEnd(192,'0'),second=word(51)+word(100)+word(96)+word(0),batch=word(32)+word(2)+word(64)+word(64+first.length/2)+first+second;return '0xe9ae5c53'+'01'.padEnd(64,'0')+word(64)+word(batch.length/2)+batch;}
+
+export default function ExecutionLens() {
+  const [input, setInput] = useState("");
+  const [result, setResult] = useState("");
+  function inspect(value) {
+    try { setResult(decode(value)); }
+    catch (error) { setResult(error.message); }
+  }
+  const [summary, ...calls] = result.split("\n\n");
+  return <div className="terminal">
+    <header className="page-title"><h1>Execution Lens</h1><p>Inspect the calls inside an ERC-7579 execution before signing.</p></header>
+    <div className="panel">
+      <div className="panel-head"><h2><label htmlFor="execution-data">Execute calldata</label></h2></div>
+      <textarea id="execution-data" rows={4} maxLength={262146} spellCheck={false} autoCapitalize="none" placeholder="0xe9ae5c53…" value={input}
+        style={{width:"100%",boxSizing:"border-box",resize:"vertical",background:"var(--bg)",color:"var(--text)",border:"1px solid var(--line)",padding:12,font:"inherit"}}
+        onChange={event => { setInput(event.target.value); setResult(""); }} />
+      <div style={{display:"flex",flexWrap:"wrap",gap:8,marginTop:12}}>
+        <button className="primary" onClick={() => inspect(input)}>Decode calls</button>
+        <button onClick={() => { const value = exampleBatch(); setInput(value); inspect(value); }}>Try example batch</button>
+      </div>
+    </div>
+    <section className="panel" aria-live="polite"><h2>Decoded calls</h2>
+      <p>{summary || "Paste calldata or load the example batch to inspect its calls."}</p>
+      {calls.map((call, index) => <pre key={index} style={{margin:0,padding:"12px 0",borderTop:"1px solid var(--line)",font:"inherit",whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{call}</pre>)}
+    </section>
+  </div>;
+}
