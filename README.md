@@ -1,6 +1,6 @@
-# PENDRA
+# 7571 Works
 
-**Trade the Future of Yield.** Independent Pendle-inspired yield discovery and trading workspace on Solana.
+Explore Solana yield markets, compare principal and yield tokens, and review wallet-signed trades. [Open the live site](https://7579works.xyz/).
 
 ## Run
 
@@ -49,7 +49,7 @@ Market reads cache for 60 seconds, history for five minutes, and browser discove
 
 ## Deploy
 
-Connect `cashualcall/pendra` to Vercel using the Next.js preset and Node 22 or 24. Install with `pnpm install --frozen-lockfile`; build with `pnpm build`. Configure the server-only API/RPC credentials in production. Deploy `main`; inspect deployment logs, then verify `/`, `/markets`, `/trade`, `/api/markets`, and `/api/network`.
+Connect `7571-works/7571-works` to Vercel using the Next.js preset and Node 22 or 24. Install with `pnpm install --frozen-lockfile`; build with `pnpm build`. Configure the server-only API/RPC credentials in production. Deploy `main`; inspect deployment logs, then verify `/`, `/markets`, `/trade`, `/api/markets`, and `/api/network`.
 
 ## Validation boundaries
 
@@ -57,7 +57,7 @@ Unit tests cover denomination-aware annualization, inverse pricing, YT expiry/lo
 
 ## Reference and branding policy
 
-No FENT, Exponent core, or strategy recipe source is copied. Reference review is recorded in `docs/INTEGRATIONS.md`. PENDRA is not affiliated with or endorsed by Pendle Finance or the integrated providers.
+No FENT, Exponent core, or strategy recipe source is copied. Reference review is recorded in `docs/INTEGRATIONS.md`. 7571 Works is not affiliated with or endorsed by Pendle Finance or the integrated providers.
 
 ## Transaction authorization and licensing
 
@@ -77,7 +77,7 @@ The SDK-linked application is published under AGPL-3.0; see LICENSE and THIRD_PA
 GitHub Actions first attempted run failed before a runner was assigned (zero steps), so hosted CI is not claimed as verified. The Vercel build command explicitly runs the unit suite before the production build, providing a working release gate without new credentials or services.
 
 
-## Pendra Zap
+## 7571 Works Zap
 
 `/zap` combines SOL/USDC funding and Exponent PT/YT purchases in a guided, wallet-approved flow. The market homepage and desktop/mobile navigation link directly to Zap. The complete indicative route is checked before funding, including onchain settlement identity and downstream CLMM availability.
 
